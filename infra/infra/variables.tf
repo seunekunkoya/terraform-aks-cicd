@@ -4,7 +4,8 @@ variable "subscription_id" {
 
 variable "location" {
   type    = string
-  default = "westeurope"
+  //default = "westeurope"
+  //switzerlandnorth,germanywestcentral,norwayeast,westus3,jioindiawest,swedencentral
 }
 
 variable "prefix" {

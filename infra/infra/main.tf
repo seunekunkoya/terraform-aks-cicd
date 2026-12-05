@@ -26,6 +26,10 @@ resource "azurerm_kubernetes_cluster" "main" {
   workload_identity_enabled = true
   automatic_upgrade_channel = "patch"
 
+  node_provisioning_profile {
+    mode = "Manual"
+  }
+
   default_node_pool {
     name                 = "system"
     vm_size              = "Standard_D2s_v5"
