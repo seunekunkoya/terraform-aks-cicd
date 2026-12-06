@@ -4,6 +4,7 @@ variable "subscription_id" {
 
 variable "location" {
   type    = string
+  default = "switzerlandnorth"
   //default = "westeurope"
   //switzerlandnorth,germanywestcentral,norwayeast,westus3,jioindiawest,swedencentral
 }
@@ -22,4 +23,10 @@ variable "node_count_min" {
 variable "node_count_max" {
   type    = number
   default = 3
+}
+
+variable "environment" {
+  description = "Environment name"
+  type        = string
+  default     = "dev"
 }
