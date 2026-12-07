@@ -36,6 +36,9 @@ resource "azurerm_container_registry" "acr" {
 #   address_prefixes = ["10.0.1.0/24"]
 # }
 
+# ACR names must be globally unique, lowercase and alphanumeric
+
+
 resource "azurerm_kubernetes_cluster" "aks" {
   name                = "aks-${var.prefix}"
   location            = azurerm_resource_group.aks.location
