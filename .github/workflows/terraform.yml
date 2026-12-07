@@ -1,12 +1,17 @@
 name: Terraform AKS Infrastructure
 
 on:
-  pull_request:
+  # pull_request:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - "terraform/**"
+
+  push:
     branches:
       - main
     paths:
       - "terraform/**"
-
 
 permissions:
   contents: read
