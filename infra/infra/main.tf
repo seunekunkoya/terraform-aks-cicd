@@ -36,7 +36,7 @@ resource "azurerm_subnet" "aks" {
   address_prefixes = ["10.0.1.0/24"]
 }
 
-ACR names must be globally unique, lowercase and alphanumeric
+# ACR names must be globally unique, lowercase and alphanumeric
 
 
 resource "azurerm_kubernetes_cluster" "aks" {
