@@ -1,11 +1,13 @@
 name: infra
 
-on:
-  # pull_request:
-  #   paths: ['infra/**']
-  push:
-    branches: [topull]
-    paths: ['infra/**']
+on: [push]
+
+# on:
+#   pull_request:
+#     paths: ['infra/**']
+#   push:
+#     branches: [topull]
+#     paths: ['infra/**']
 
 permissions:
   id-token: write   # required to request the OIDC token
