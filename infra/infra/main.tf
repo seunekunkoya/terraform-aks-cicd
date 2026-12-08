@@ -28,15 +28,15 @@ resource "azurerm_container_registry" "acr" {
 #   }
 # }
 
-# resource "azurerm_subnet" "aks" {
-#   name                 = "snet-aks"
-#   resource_group_name  = azurerm_resource_group.aks.name
-#   virtual_network_name = azurerm_virtual_network.aks.name
+resource "azurerm_subnet" "aks" {
+  name                 = "snet-aks"
+  resource_group_name  = azurerm_resource_group.aks.name
+  virtual_network_name = azurerm_virtual_network.aks.name
 
-#   address_prefixes = ["10.0.1.0/24"]
-# }
+  address_prefixes = ["10.0.1.0/24"]
+}
 
-# ACR names must be globally unique, lowercase and alphanumeric
+ACR names must be globally unique, lowercase and alphanumeric
 
 
 resource "azurerm_kubernetes_cluster" "aks" {
