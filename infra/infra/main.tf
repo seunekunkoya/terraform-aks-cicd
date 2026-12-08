@@ -16,17 +16,17 @@ resource "azurerm_container_registry" "acr" {
   admin_enabled       = false
 }
 
-resource "azurerm_virtual_network" "aks" {
-  name                = "vnet-aks-dev"
-  location            = azurerm_resource_group.aks.location
-  resource_group_name = azurerm_resource_group.aks.name
+# resource "azurerm_virtual_network" "aks" {
+#   name                = "vnet-aks-dev"
+#   location            = azurerm_resource_group.aks.location
+#   resource_group_name = azurerm_resource_group.aks.name
 
-  address_space = ["10.0.0.0/16"]
+#   address_space = ["10.0.0.0/16"]
 
-  tags = {
-    Environment = var.environment
-  }
-}
+#   tags = {
+#     Environment = var.environment
+#   }
+# }
 
 # resource "azurerm_subnet" "aks" {
 #   name                 = "snet-aks"
