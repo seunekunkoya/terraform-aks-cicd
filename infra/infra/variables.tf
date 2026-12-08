@@ -30,3 +30,9 @@ variable "environment" {
   type        = string
   default     = "dev"
 }
+
+variable "rg" {
+  description = "resource group name"
+  type        = string
+  default     = "rg-tfstate"
+}
