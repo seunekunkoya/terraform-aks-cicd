@@ -1,8 +1,8 @@
 name: infra
 
 on:
-  pull_request:
-    paths: ['infra/**']
+  # pull_request:
+  #   paths: ['infra/**']
   push:
     branches: [main]
     paths: ['infra/**']
