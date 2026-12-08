@@ -37,7 +37,7 @@ resource "azurerm_subnet" "aks" {
 }
 
 # ACR names must be globally unique, lowercase and alphanumeric
-
+# Tabernacle
 
 resource "azurerm_kubernetes_cluster" "aks" {
   name                = "aks-${var.prefix}"
