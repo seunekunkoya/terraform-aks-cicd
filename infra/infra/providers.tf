@@ -1,6 +1,7 @@
 terraform {
   required_version = ">= 1.10.0"
 
+
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -9,7 +10,7 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name  = "rg-tfstate"
+    resource_group_name  = "var.rg"
     storage_account_name = "sttfstate3128353"
     container_name       = "tfstate"
     key                  = "aks-dev.tfstate"
