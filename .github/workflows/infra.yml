@@ -21,7 +21,7 @@ env:
 
 defaults:
   run:
-    working-directory: infra
+    working-directory: infra/infra/
 
 jobs:
   plan:
@@ -56,34 +56,34 @@ jobs:
           name: tfplan
           path: infra/tfplan
 
-  apply:
-    needs: plan
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production   # waits for manual approval
-    steps:
-      - uses: actions/checkout@v4
+  # apply:
+  #   needs: plan
+  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  #   runs-on: ubuntu-latest
+  #   environment: production   # waits for manual approval
+  #   steps:
+  #     - uses: actions/checkout@v4
 
-      - uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: 1.9.8
+  #     - uses: hashicorp/setup-terraform@v3
+  #       with:
+  #         terraform_version: 1.9.8
 
-      - name: Init
-        run: |
-          terraform init \
-            -backend-config="resource_group_name=${{ vars.TFSTATE_RG }}" \
-            -backend-config="storage_account_name=${{ vars.TFSTATE_SA }}" \
-            -backend-config="container_name=tfstate" \
-            -backend-config="key=aks.tfstate" \
-            -backend-config="use_azuread_auth=true"
+  #     - name: Init
+  #       run: |
+  #         terraform init \
+  #           -backend-config="resource_group_name=${{ vars.TFSTATE_RG }}" \
+  #           -backend-config="storage_account_name=${{ vars.TFSTATE_SA }}" \
+  #           -backend-config="container_name=tfstate" \
+  #           -backend-config="key=aks.tfstate" \
+  #           -backend-config="use_azuread_auth=true"
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: tfplan
-          path: infra
+  #     - uses: actions/download-artifact@v4
+  #       with:
+  #         name: tfplan
+  #         path: infra
 
       # - name: Apply
       #   run: terraform apply -input=false tfplan
 
-      - name: Show outputs
-        run: terraform output
+      # - name: Show outputs
+      #   run: terraform output
